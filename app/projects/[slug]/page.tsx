@@ -92,13 +92,15 @@ export default async function Project({
       {project.story.length > 0 && (
         <section aria-labelledby="build-story">
           <h2 id="build-story">Build story</h2>
-          <nav className="build-chapters" aria-label="Build story chapters">
-            {project.story.map((stage) => (
-              <a key={stage.id} href={`#${stage.id}`}>
-                {stage.title}
-              </a>
-            ))}
-          </nav>
+          {item.slug !== "cube-solver" && (
+            <nav className="build-chapters" aria-label="Build story chapters">
+              {project.story.map((stage) => (
+                <a key={stage.id} href={`#${stage.id}`}>
+                  {stage.title}
+                </a>
+              ))}
+            </nav>
+          )}
           {project.story.map((stage) => (
             <section className="build-chapter" id={stage.id} key={stage.id}>
               <h3>{stage.title}</h3>
@@ -143,7 +145,9 @@ export default async function Project({
                           loading="lazy"
                         />
                       )}
-                      <figcaption>{media.caption}</figcaption>
+                      {item.slug !== "cube-solver" && (
+                        <figcaption>{media.caption}</figcaption>
+                      )}
                     </figure>
                   ))}
                 </div>
@@ -159,7 +163,7 @@ export default async function Project({
             (reflection) =>
               reflection.text && (
                 <section key={reflection.title}>
-                  <h3>{reflection.title}</h3>
+                  {reflection.title && <h3>{reflection.title}</h3>}
                   <p>{reflection.text}</p>
                 </section>
               ),
