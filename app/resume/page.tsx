@@ -7,7 +7,6 @@ export default function Resume() {
         ← Desktop
       </Link>
       <h1>Shreethan Palla</h1>
-      <p>Résumé · placeholder</p>
       <p>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
         tempor incididunt ut labore et dolore magna aliqua.

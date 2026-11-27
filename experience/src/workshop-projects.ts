@@ -26,7 +26,6 @@ export const rcProject: ProjectContent = {
             { type: 'image', src: '/projects/rc-car/assembled-car-workbench.webp', aspectRatio: '4 / 3', caption: 'The assembled RC car on the workbench.' },
         ], summary: 'I optimized the gearbox for higher speed, fixed issues and strengthened the car.' },
     ], reflections: [],
-    models: [{ title: 'Custom driveshafts · 3D model', href: '/models/rc-car/driveshaft.glb' }],
 };
 
 export const elevatorProject: ProjectContent = {
@@ -47,7 +46,7 @@ export const dirtbikeProject: ProjectContent = {
 };
 
 export const tennisProject: ProjectContent = {
-    title: 'Tennis & Serve Analysis', pagePath: '/projects/tennis-serve-analysis', date: '',
+    title: 'Tennis & Serve Analysis', pagePath: '/projects/tennis-serve-analysis', date: 'January 2026',
     brief: 'Tennis and serve analysis.',
     details: 'More details coming soon.',
     videoUrl: null, cadUrl: null, githubUrl: null, story: [], reflections: [],

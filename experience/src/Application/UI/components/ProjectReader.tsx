@@ -107,7 +107,15 @@ export default function ProjectReader() {
                     <button className="project-close" type="button" onClick={close} aria-label="Close project">×</button>
                 </div>
             </header>
-            <div className="project-card-body">
+            {project.pagePath !== cubeProject.pagePath ? <div className="construction-project">
+                <p>{project.details}</p>
+                <div className="project-links"><span>CAD link coming soon</span><span>GitHub link coming soon</span></div>
+                {project.pagePath === '/projects/rc-car' && <section className="construction-gallery">
+                    <h3>Under construction</h3>
+                    <img src="/projects/rc-car/assembled-car-workbench.webp" alt="Assembled RC car on the workbench" />
+                    <img src="/projects/rc-car/assembled-car-outdoors.webp" alt="Assembled RC car outdoors" />
+                </section>}
+            </div> : <><div className="project-card-body">
                 <div className="project-video">
                     {project.videoUrl
                         ? <video controls playsInline preload="none" poster={project.videoPoster} src={project.videoUrl} aria-label={`${project.title} demonstration`} />
@@ -129,6 +137,7 @@ export default function ProjectReader() {
                 </div>
             </div>
             {(project.story.length > 0 || project.reflections.length > 0) && <ProjectStory stages={project.story} reflections={project.reflections} />}
+            </>}
         </section>
     </div>;
 }

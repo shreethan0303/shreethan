@@ -393,3 +393,10 @@ br {
 @media(max-width:560px) { .cad-overlay { padding:8px; } .cad-header { padding:10px; gap:8px; } .cad-header h2 { font-size:14px; } .cad-document { display:none; } .cad-body { display:flex; flex-direction:column; } .cad-tree { max-height:150px; flex-shrink:0; border-right:0; border-bottom:1px solid #e1e5e9; } .cad-tree button { min-height:44px; padding:8px; } .cad-tree h3 { padding:4px 8px 8px; } .cad-tree small { display:none; } .cad-viewport { flex:1; } .cad-project-preview { min-height:auto; padding:22px; } .cad-toolbar { padding:8px 12px; font-size:11px; } .cad-toolbar span:last-child { flex-shrink:0; } .cad-document-page { padding:30px 22px; } }
 @media(prefers-reduced-motion:reduce) { .cad-workspace { animation:none; } }
 @media(max-width:560px) { .cad-tree { display:grid; grid-template-columns:1fr 1fr; max-height:none; gap:4px; padding:8px; } .cad-tree h3 { grid-column:1/-1; padding:2px 6px 4px; } .cad-tree button { font-size:12px; } }
+
+.construction-project { padding: 1.5rem; overflow-y: auto; min-height: 0; }
+.construction-project > p { margin: 0 0 1rem; }
+.construction-gallery { margin-top: 1.5rem; }
+.construction-gallery img { display: block; width: 100%; height: auto; border-radius: 14px; margin-top: .75rem; }
+.construction-screen { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: black; color: white; pointer-events: auto; font: 500 1.25rem system-ui, sans-serif; }
+.construction-screen button { position: absolute; right: 1rem; top: 1rem; padding: .5rem .8rem; background: transparent; border: 0; color: white; font-size: 1.5rem; cursor: pointer; }

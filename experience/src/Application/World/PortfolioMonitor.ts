@@ -148,62 +148,34 @@ export default class PortfolioMonitor {
             );
         });
     }
-    preview() {
+    private reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    private lastDraw = -Infinity;
+    private preview() {
         const canvas = document.createElement('canvas');
-        canvas.width = 1440;
-        canvas.height = 900;
-        const c = canvas.getContext('2d')!;
-        c.fillStyle = '#fff';
-        c.fillRect(0, 0, 1440, 900);
-        c.fillStyle = '#eef0f2';
-        c.fillRect(0, 0, 1440, 70);
-        c.fillRect(0, 840, 1440, 60);
-        c.fillStyle = '#262a2e';
-        c.font = '500 29px Arial';
-        c.fillText('Shreethan Palla', 30, 46);
-        c.font = '22px Arial';
-        c.fillStyle = '#69727c';
-        c.fillText('Portfolio', 315, 46);
-        c.strokeStyle = '#dce0e4';
-        c.beginPath();
-        c.moveTo(295, 70);
-        c.lineTo(295, 840);
-        c.stroke();
-        c.font = '23px Arial';
-        c.fillText('Projects', 25, 125);
-        [
-            'Cube Solving Robot',
-            'RC Car',
-            'FRC Robot',
-            'REEFSCAPE Robot',
-        ].forEach((name, i) => {
-            c.fillStyle = i === 0 ? '#e7f0fa' : '#fff';
-            c.fillRect(12, 155 + i * 70, 270, 54);
-            c.fillStyle = '#36424c';
-            c.font = '21px Arial';
-            c.fillText(name, 25, 190 + i * 70);
-        });
-        c.textAlign = 'center';
-        c.fillStyle = '#2b3035';
-        c.font = '500 52px Arial';
-        c.fillText('Shreethan Palla', 865, 390);
-        c.fillStyle = '#737d86';
-        c.font = '25px Arial';
-        c.fillText('Explore my projects', 865, 445);
-        c.textAlign = 'left';
-        c.font = '23px Arial';
-        c.fillStyle = '#3976b9';
-        c.fillText('Projects', 35, 879);
-        c.fillStyle = '#56616b';
-        c.fillText('About', 190, 879);
-        c.fillText('Résumé', 325, 879);
+        canvas.width = 512;
+        canvas.height = 320;
         const texture = new THREE.CanvasTexture(canvas);
         texture.encoding = THREE.sRGBEncoding;
-        texture.anisotropy = Math.min(
-            8,
-            this.application.renderer.instance.capabilities.getMaxAnisotropy(),
-        );
+        this.drawSaver(texture, 0);
         return texture;
+    }
+    private drawSaver(texture: THREE.CanvasTexture, seconds: number) {
+        const canvas = texture.image as HTMLCanvasElement;
+        const ctx = canvas.getContext('2d')!;
+        const bounce = (distance: number, limit: number) =>
+            limit - Math.abs(distance % (2 * limit) - limit);
+        const dx = 72 + seconds * 55, dy = 65 + seconds * 38;
+        const x = bounce(dx, 418), y = bounce(dy, 270);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const hits = Math.floor(dx / 418) + Math.floor(dy / 270);
+        ctx.fillStyle = ['#5edaff', '#ff6594', '#ffd758', '#80eb7c'][hits % 4];
+        ctx.font = 'italic bold 40px Arial';
+        ctx.fillText('DVD', x, y + 34);
+        ctx.beginPath();
+        ctx.ellipse(x + 45, y + 43, 41, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        texture.needsUpdate = true;
     }
     active() {
         const c = this.application.camera;
@@ -239,6 +211,11 @@ export default class PortfolioMonitor {
         );
     }
     update() {
+        const now = this.application.time.elapsed;
+        if (!this.open && !this.reducedMotion.matches && now - this.lastDraw >= 50) {
+            this.drawSaver((this.screen.material as THREE.MeshBasicMaterial).map as THREE.CanvasTexture, now / 1000);
+            this.lastDraw = now;
+        }
         const active = this.active();
         this.button.hidden = !active;
         this.button.disabled = !active;
